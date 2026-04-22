@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVA Chaos Drop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="local-shell">
+      <section class="local-hero">
+        <div class="local-brand">
+          <img data-logo class="hero-logo" alt="MOVA Chaos Drop" />
+          <div>
+            <p class="eyebrow">MOVA Chaos Drop</p>
+            <h1>xCansia Overlay Studio</h1>
+            <p class="hero-copy">
+              xCansia icin hazirlanan lokal MOVA paneli. Kick yetkisi varsayilan
+              tarayicida verilir; Chatrooms ID ile sohbet yerelde dinlenir ve OBS
+              overlay tek ekrandan yonetilir.
+            </p>
+          </div>
+        </div>
+
+        <div class="local-meta">
+          <div class="meta-row">
+            <span>Surum</span>
+            <strong id="app-version">-</strong>
+          </div>
+          <div class="meta-row">
+            <span>Durum</span>
+            <strong id="server-state">Yerel servis baslatiliyor</strong>
+          </div>
+          <div class="obs-copy-row">
+            <input id="obs-url" readonly value="http://localhost:3010/overlay-v2.html" />
+            <button id="copy-obs-button" class="ghost-button" type="button">
+              OBS URL Kopyala
+            </button>
+            <button id="open-kick-button" class="primary-button" type="button">
+              Kick Yetkisi Ver
+            </button>
+            <button id="minimize-tray-button" class="ghost-button" type="button">
+              Simgeye Kucult
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="local-panel">
+        <iframe id="studio-frame" title="MOVA Chaos Drop Studio" loading="eager"></iframe>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

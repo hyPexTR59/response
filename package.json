@@ -1,0 +1,119 @@
+{
+  "name": "mova-chaos-drop-local",
+  "version": "1.1.2",
+  "description": "MOVA Chaos Drop local Kick chatrooms OBS overlay app",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "desktop:start": "npm run build && electron .",
+    "desktop:dir": "npm run build && electron-builder --dir --win",
+    "desktop:pack": "npm run build && electron-builder",
+    "desktop:dist": "npm run build && electron-builder --win nsis",
+    "setup": "npm run check && npm run build && electron-builder --win nsis",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "sync:characters": "node tools/sync-characters.mjs"
+  },
+  "keywords": [
+    "kick",
+    "overlay",
+    "obs",
+    "chat"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "build": {
+    "appId": "com.mova.chaosdrop.local",
+    "productName": "MOVA Chaos Drop",
+    "asar": true,
+    "asarUnpack": [
+      "dist/**/*",
+      "public/**/*",
+      "data/theme-assets/**/*",
+      "data/asset-cache/**/*",
+      "icon.ico",
+      "Logo.png",
+      ".env"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "dist"
+      },
+      {
+        "from": "public",
+        "to": "public"
+      },
+      {
+        "from": "data",
+        "to": "data"
+      },
+      {
+        "from": ".env",
+        "to": ".env"
+      },
+      {
+        "from": "Logo.png",
+        "to": "Logo.png"
+      },
+      {
+        "from": "icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "directories": {
+      "output": "release-v4-setup"
+    },
+    "files": [
+      "dist/**/*",
+      "public/**/*",
+      "data/theme-assets/**/*",
+      "data/asset-cache/**/*",
+      "icon.ico",
+      "Logo.png",
+      "electron/**/*",
+      "package.json",
+      ".env"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "executableName": "MOVA Chaos Drop",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MOVA Chaos Drop",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "artifactName": "MOVA-Chaos-Drop-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "ws": "^8.18.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/ws": "^8.18.1",
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1",
+    "png-to-ico": "^3.0.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

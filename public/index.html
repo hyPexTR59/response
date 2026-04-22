@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVA Chaos Drop Control Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="dashboard-body">
+    <script>
+      if (new URLSearchParams(window.location.search).get("desktopApp") === "1") {
+        document.body.classList.add("desktop-app");
+      }
+    </script>
+    <main class="studio-shell">
+      <section class="studio-header panel-card">
+        <div class="brand-mark">MO</div>
+        <div class="brand-copy">
+          <p class="eyebrow">MOVA Chaos Drop Control Panel</p>
+          <h1>MOVA Chaos Drop</h1>
+          <p class="hero-copy">
+            Kick hesabini bagla, komutu belirle ve MOVA v2 overlay motorunu
+            buradan yonet. Login olunca sohbet otomatik dinlenir.
+          </p>
+        </div>
+        <div class="header-tabs">
+          <button class="tab-chip active" type="button">MOVA V2</button>
+          <button class="tab-chip" type="button">Kick Event</button>
+          <button class="tab-chip" type="button">Legacy Bridge</button>
+        </div>
+      </section>
+
+      <section class="top-strip">
+        <article class="panel-card spotlight-card">
+          <p class="section-title">Canli Durum</p>
+          <div class="spotlight-main">
+            <strong id="hero-runtime">Beklemede</strong>
+            <span id="hero-runtime-copy">Panel yukleniyor...</span>
+          </div>
+        </article>
+
+        <article class="panel-card account-card">
+          <p class="section-title">Kick Hesabi</p>
+          <div class="account-shell">
+            <div class="account-profile">
+              <div id="account-avatar" class="account-avatar-fallback">K</div>
+              <div class="account-meta">
+                <strong id="account-name">Bagli degil</strong>
+                <span id="account-handle">Kick login bekleniyor</span>
+              </div>
+            </div>
+            <div class="account-actions">
+              <a id="account-open-kick" class="mini-action" href="/auth/kick/login">Kick Login</a>
+              <button id="logout-button" class="mini-action danger-action" type="button">Cikis Yap</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel-card setup-card">
+          <p class="section-title">Kurulum Kontrolu</p>
+          <p id="setup-status" class="muted">.env, Kick ve overlay URL kontrol ediliyor...</p>
+        </article>
+      </section>
+
+      <div class="toolbar-row">
+        <button id="start-runtime" class="action-button" type="button">Baslat</button>
+        <button id="stop-runtime" class="action-button" type="button">Durdur</button>
+        <button id="apply-overlay" class="action-button primary" type="button">Guncelle</button>
+        <button id="reset-overlay" class="action-button" type="button">Reset</button>
+        <button id="spawn-test" class="action-button" type="button">Test Spawn</button>
+        <a id="open-overlay" class="action-button subtle-link" href="/overlay-v2.html" target="_blank" rel="noreferrer">Overlay Ac</a>
+      </div>
+
+      <section class="studio-grid">
+        <form id="settings-form" class="panel-card control-panel">
+          <section class="asset-box compact-intro">
+            <div>
+              <p class="section-title">Calisma Mantigi</p>
+              <p class="muted small-copy">
+                MOVA v2 yerel asset klasorlerini kullanir. Tema sec, komutunu
+                belirle ve OBS kaynagini direkt bu panelden yonet.
+              </p>
+            </div>
+          </section>
+
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">Tema</span>
+              <select id="theme-input" name="theme">
+                <option value="christmas">Christmas</option>
+                <option value="winter">Winter</option>
+                <option value="autumn">Autumn</option>
+                <option value="halloween">Halloween</option>
+                <option value="default">Default</option>
+                <option value="pool_splash_red">Pool Splash Red</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Kick Chatrooms ID</span>
+              <input id="chatroom-id-input" name="chatroomId" type="text" placeholder="orn. 1234567" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Ana komut</span>
+              <input id="command-input" name="command" type="text" placeholder="!atla" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Alternatif komut</span>
+              <input id="alt-command-input" name="altCommand" type="text" placeholder="bos birakilabilir" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Atlama araligi (ms)</span>
+              <input id="cooldown-input" name="cooldown" type="number" min="0" step="50" placeholder="90000" />
+            </label>
+
+            <label class="field toggle-field">
+              <span class="field-label">Otomatik atlama araligi</span>
+              <div class="toggle-row">
+                <input id="auto-cooldown-input" name="autoCooldown" type="checkbox" checked />
+                <span>Karakter turunu bitirince tekrar atlayabilsin</span>
+              </div>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Ekranda kalma suresi (sn)</span>
+              <input id="display-seconds-input" name="displaySeconds" type="number" min="1" step="1" placeholder="8" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Test spawn sayisi</span>
+              <input id="test-spawn-count-input" name="testSpawnCount" type="number" min="1" max="25" step="1" placeholder="1" />
+            </label>
+
+            <label class="field toggle-field">
+              <span class="field-label">Puan mesaji</span>
+              <div class="toggle-row">
+                <input id="score-chat-enabled-input" name="scoreChatEnabled" type="checkbox" />
+                <span>Puan alanlari Kick chat'e yaz</span>
+              </div>
+            </label>
+
+            <label class="field toggle-field">
+              <span class="field-label">Sesler</span>
+              <div class="toggle-row">
+                <input id="sound-enabled-input" name="soundEnabled" type="checkbox" checked />
+                <span>Overlay seslerini ac</span>
+              </div>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Ses seviyesi (%)</span>
+              <input id="sound-volume-input" name="soundVolume" type="number" min="0" max="100" step="5" placeholder="70" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Target hareketi</span>
+              <select id="target-movement-input" name="targetMovement">
+                <option value="center">Orta / Sabit</option>
+                <option value="left">Sol</option>
+                <option value="right">Sag</option>
+                <option value="random">Random</option>
+              </select>
+            </label>
+
+            <input name="backgroundVisible" type="hidden" value="false" />
+            <input name="cloudsVisible" type="hidden" value="false" />
+            <input name="targetVisible" type="hidden" value="true" />
+            <input name="effectsVisible" type="hidden" value="true" />
+            <input name="labelsVisible" type="hidden" value="true" />
+            <input name="testUser" type="hidden" value="MOVA" />
+
+            <label class="field">
+              <span class="field-label">Test kullanici</span>
+              <input id="test-user-input" type="text" value="MOVA" readonly aria-readonly="true" />
+            </label>
+
+            <label class="field field-wide">
+              <span class="field-label">Test mesaji</span>
+              <input id="test-message-input" name="testMessage" type="text" placeholder="Bos birakirsan sadece isim kullanilir ve komut otomatik enjekte edilir." />
+            </label>
+          </div>
+
+          <section class="asset-box">
+            <div>
+              <p class="section-title">V2 Ozet</p>
+              <p class="muted small-copy">
+                Bu motor yerel tema klasorlerini kullanir. Kick mesajlari
+                dogrudan MOVA v2 sahnesinde islenir.
+              </p>
+            </div>
+            <div class="asset-pills">
+              <span class="asset-pill">MOVA Overlay</span>
+              <span class="asset-pill">Native Theme Engine</span>
+              <span class="asset-pill">Kick Auth Runtime</span>
+            </div>
+          </section>
+        </form>
+
+        <aside class="status-column">
+          <section class="panel-card status-stack">
+            <article class="status-item">
+              <span>Durum</span>
+              <strong id="runtime-state">Hazir</strong>
+            </article>
+            <article class="status-item">
+              <span>Kick Baglanti</span>
+              <strong id="kick-connection-state">Kapali</strong>
+            </article>
+            <article class="status-item">
+              <span>Chatrooms V2</span>
+              <strong id="chatroom-state">Beklemede</strong>
+            </article>
+            <article class="status-item">
+              <span>Bagli Hesap</span>
+              <strong id="connected-account-status">-</strong>
+            </article>
+            <article class="status-item">
+              <span>Komut</span>
+              <strong id="command-status">-</strong>
+            </article>
+            <article class="status-item">
+              <span>Buffer Mesaj</span>
+              <strong id="message-count-status">0</strong>
+            </article>
+            <article class="status-item">
+              <span>Son Mesaj</span>
+              <strong id="last-message-status">-</strong>
+            </article>
+            <article class="status-item">
+              <span>Bridge</span>
+              <strong id="overlay-state">V2 Hazir</strong>
+            </article>
+          </section>
+
+          <section class="panel-card status-note">
+            <p class="section-title">OBS URL (V2)</p>
+            <code id="overlay-url" class="overlay-url">Yukleniyor...</code>
+            <button id="copy-button" class="action-button copy-inline" type="button">Kopyala</button>
+          </section>
+
+          <section class="panel-card status-note">
+            <p class="section-title">Sistem Notu</p>
+            <p id="status-copy" class="muted">
+              Kick baglantisi tamamlandiginda burada ozet durum bilgisi gosterilecek.
+            </p>
+            <button id="refresh-subscription" class="action-button full-width" type="button">
+              Baglantiyi Tazele
+            </button>
+          </section>
+
+          <section class="panel-card status-note">
+            <p class="section-title">Hizli Rehber</p>
+            <div class="guide-list">
+              <div class="guide-item">1. Temayi sec</div>
+              <div class="guide-item">2. Kick Login ile hesabi bagla</div>
+              <div class="guide-item">3. Komut ve sureyi belirle</div>
+              <div class="guide-item">4. Overlay Ac ile sahneyi test et</div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/panel.js"></script>
+  </body>
+</html>

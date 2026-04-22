@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.env
+data
+release-v4
+release-v4-setup
+Yeni klasör
+pixelplush-parachute.min.js
+*.log
+*.tmp
+*.zip
+*.rar
