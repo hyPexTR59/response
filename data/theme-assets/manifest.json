@@ -1,0 +1,1779 @@
+{
+  "generated_at": "2026-04-19T04:01:35.180Z",
+  "source_root": "C:\\Users\\BLooD\\Desktop\\GPT Codex\\PixelPlush Overlay\\data\\asset-cache",
+  "themes": {
+    "christmas": {
+      "title": "Parachute Drop (Christmas)",
+      "url": "https://www.pixelplush.dev/parachute/christmas.html",
+      "assets": [
+        {
+          "asset": "game-parachute/christmas_theme/bcg_christmas.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/cloud1.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/cloud2.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/cloud3.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/cloud4.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/cloud5.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_1.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_2.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_3.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_4.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_5.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_6.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/snowflake_7.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/target_new/target_christmas.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/christmas_theme/target_new/target_christmas_front.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/chute_snowflake1.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/winter_theme/chute_snowflake2.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/winter_theme/parachute_snow.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "items/candy_cane.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/gift_big_green.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/gift_big_pink.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/gift_smal_blue.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/gift_smal_redl.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/gift_small_green.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/megagift.png",
+          "used_by": [
+            "christmas"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/snow_step.mp3",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    },
+    "winter": {
+      "title": "Parachute Drop (Winter)",
+      "url": "https://www.pixelplush.dev/parachute/winter.html",
+      "assets": [
+        {
+          "asset": "game-parachute/winter_theme/bcg_winter.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/chute_snowflake1.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/winter_theme/chute_snowflake2.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/winter_theme/cloud1.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/cloud2.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/cloud3.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/cloud4.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/cloud5.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_1.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_2.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_3.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_4.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_5.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/droplet_snow_6.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/parachute_snow.png",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_1.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_2.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_3.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_4.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_5.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_6.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/snowflake_7.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/target_new/target_winter.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/winter_theme/target_new/target_winter_front.png",
+          "used_by": [
+            "winter"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/snow_step.mp3",
+          "used_by": [
+            "christmas",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    },
+    "autumn": {
+      "title": "Parachute Drop (Autumn)",
+      "url": "https://www.pixelplush.dev/parachute/autumn.html",
+      "assets": [
+        {
+          "asset": "game-parachute/autumn_theme/bcg.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_brown1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_brown2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_green1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_green2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_orange1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_orange2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_red1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_red2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_yellow1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/chute_yellow2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/cloud1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/cloud2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/cloud3.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/cloud4.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/cloud5.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/land_anim1.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/land_anim2.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/land_anim3.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/land_anim4.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/land_anim5.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/target_new/target_leaves.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/autumn_theme/target_new/target_leaves_front.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/acorn.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/pinecone.png",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/dry_leaf.mp3",
+          "used_by": [
+            "autumn"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    },
+    "halloween": {
+      "title": "Parachute Drop (Halloween)",
+      "url": "https://www.pixelplush.dev/parachute/halloween.html",
+      "assets": [
+        {
+          "asset": "game-parachute/bcg_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron1.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron11.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron12.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron13.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron14.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron15.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron16.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron17.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron18.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron19.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron2.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron20.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron3.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron4.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron5.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron6.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron7.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron8.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cauldron/cauldron9.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black_green.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black_purple.png",
+          "used_by": [
+            "default",
+            "halloween"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud1_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cloud2_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cloud3_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cloud4_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cloud5_night.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/candycorn.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/golden_pumpkin.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/green_treat.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/pink_treat.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/potion_green.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "items/potion_pink.png",
+          "used_by": [
+            "halloween"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    },
+    "default": {
+      "title": "Parachute Drop (Day)",
+      "url": "https://www.pixelplush.dev/parachute/index.html",
+      "assets": [
+        {
+          "asset": "game-parachute/bcg.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/chute_black_blue.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black_purple.png",
+          "used_by": [
+            "default",
+            "halloween"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/chute_black_red.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black_white.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_black_yellow.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_blue.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_blue_green.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_blue_purple.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_blue_yellow.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_green.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_pink.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_pink_blue.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_pink_purple.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_purple.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_purple_blue.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_red_purple.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_retro.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_blue.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_green.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_pink.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_purple.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_red.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_turquoise.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_white_yellow.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/chute_yellow.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/cloud1.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud2.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud3.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud4.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud5.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/droplets/bluebit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/droplets/greenbit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/droplets/greybit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/droplets/purplebit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/droplets/redbit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/droplets/yellowbit.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/target_original.png",
+          "used_by": [
+            "default"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    },
+    "pool_splash_red": {
+      "title": "Parachute Drop (Pool Party Splash (Red))",
+      "url": "https://www.pixelplush.dev/parachute/pool_splash_red.html",
+      "assets": [
+        {
+          "asset": "game-parachute/bcg.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud1.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud2.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud3.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud4.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/cloud5.png",
+          "used_by": [
+            "default",
+            "pool_splash_red"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "game-parachute/pool_theme/duck_left.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/duck_right.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_chutes/chutes_red/chute_red_red.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_chutes/chutes_red/chute_red_whitered.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_droplets/droplets_red/pool_red_droplet1.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_droplets/droplets_red/pool_red_droplet2.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_droplets/droplets_red/pool_red_droplet3.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_droplets/droplets_red/pool_red_droplet4.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_droplets/droplets_red/pool_red_droplet5.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash1.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash10.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash11.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash12.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash13.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash2.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash3.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash4.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash5.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash6.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash7.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash8.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_splash/pool_splash9.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_target_colors/pool_target_red_back_credit.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_target_colors/pool_target_red_front.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back1.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back2.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back3.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back4.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back5.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back6.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back7.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back8.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_back9.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front1.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front2.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front3.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front4.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front5.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front6.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front7.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front8.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "game-parachute/pool_theme/pool_water/pool_water_front/pool_water_front9.png",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/droplet.mp3",
+          "used_by": [
+            "pool_splash_red"
+          ],
+          "shared": false
+        },
+        {
+          "asset": "sfx/group_queue.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/parachuteflap.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        },
+        {
+          "asset": "sfx/woodrop.mp3",
+          "used_by": [
+            "autumn",
+            "christmas",
+            "default",
+            "halloween",
+            "pool_splash_red",
+            "winter"
+          ],
+          "shared": true
+        }
+      ]
+    }
+  },
+  "shared_assets": [
+    {
+      "asset": "game-parachute/bcg.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/chute_black_purple.png",
+      "used_by": [
+        "default",
+        "halloween"
+      ]
+    },
+    {
+      "asset": "game-parachute/cloud1.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/cloud2.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/cloud3.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/cloud4.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/cloud5.png",
+      "used_by": [
+        "default",
+        "pool_splash_red"
+      ]
+    },
+    {
+      "asset": "game-parachute/winter_theme/chute_snowflake1.png",
+      "used_by": [
+        "christmas",
+        "winter"
+      ]
+    },
+    {
+      "asset": "game-parachute/winter_theme/chute_snowflake2.png",
+      "used_by": [
+        "christmas",
+        "winter"
+      ]
+    },
+    {
+      "asset": "game-parachute/winter_theme/parachute_snow.png",
+      "used_by": [
+        "christmas",
+        "winter"
+      ]
+    },
+    {
+      "asset": "sfx/group_queue.mp3",
+      "used_by": [
+        "autumn",
+        "christmas",
+        "default",
+        "halloween",
+        "pool_splash_red",
+        "winter"
+      ]
+    },
+    {
+      "asset": "sfx/parachuteflap.mp3",
+      "used_by": [
+        "autumn",
+        "christmas",
+        "default",
+        "halloween",
+        "pool_splash_red",
+        "winter"
+      ]
+    },
+    {
+      "asset": "sfx/snow_step.mp3",
+      "used_by": [
+        "christmas",
+        "winter"
+      ]
+    },
+    {
+      "asset": "sfx/woodrop.mp3",
+      "used_by": [
+        "autumn",
+        "christmas",
+        "default",
+        "halloween",
+        "pool_splash_red",
+        "winter"
+      ]
+    }
+  ],
+  "missing_assets": []
+}

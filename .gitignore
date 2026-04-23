@@ -2,7 +2,9 @@ node_modules
 dist
 build
 .env
-data
+data/*
+!data/theme-assets/
+!data/theme-assets/**
 release-v4
 release-v4-setup
 Yeni klasör
