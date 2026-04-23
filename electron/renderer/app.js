@@ -23,6 +23,18 @@ function normalizeLocalPanelUrl(baseUrl) {
   }
 }
 
+function getAllowedOrigin() {
+  if (!desktopMeta?.localPanelUrl) {
+    return "";
+  }
+
+  try {
+    return new URL(desktopMeta.localPanelUrl).origin;
+  } catch {
+    return "";
+  }
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -101,25 +113,62 @@ window.addEventListener("message", async (event) => {
     return;
   }
 
-  const allowedOrigin = new URL(desktopMeta.localPanelUrl).origin;
+  const allowedOrigin = getAllowedOrigin();
   if (event.origin !== allowedOrigin) {
     return;
   }
 
   const payload = event.data;
-  if (!payload || payload.type !== "mova-open-external" || typeof payload.url !== "string") {
+  if (!payload || typeof payload.type !== "string") {
+    return;
+  }
+
+  if (payload.type === "mova-open-external" && typeof payload.url === "string") {
+    try {
+      const targetUrl = new URL(payload.url);
+      if (!/^https?:$/.test(targetUrl.protocol)) {
+        return;
+      }
+
+      await window.movaDesktop.openExternal(targetUrl.toString());
+    } catch {
+      return;
+    }
+    return;
+  }
+
+  if (payload.type !== "mova-chatroom-auto-detect" || typeof payload.requestId !== "string") {
     return;
   }
 
   try {
-    const targetUrl = new URL(payload.url);
-    if (!/^https?:$/.test(targetUrl.protocol)) {
-      return;
-    }
+    const result = await window.movaDesktop.autoDetectChatroom({
+      channelSlug: typeof payload.channelSlug === "string" ? payload.channelSlug : "",
+      username: typeof payload.username === "string" ? payload.username : "",
+    });
 
-    await window.movaDesktop.openExternal(targetUrl.toString());
-  } catch {
-    return;
+    studioFrame.contentWindow?.postMessage(
+      {
+        type: "mova-chatroom-auto-detect-result",
+        requestId: payload.requestId,
+        ...result,
+      },
+      allowedOrigin,
+    );
+  } catch (error) {
+    studioFrame.contentWindow?.postMessage(
+      {
+        type: "mova-chatroom-auto-detect-result",
+        requestId: payload.requestId,
+        ok: false,
+        status: "not-found",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Chatrooms ID otomatik bulunamadi. Manuel giris yapabilirsin.",
+      },
+      allowedOrigin,
+    );
   }
 });
 

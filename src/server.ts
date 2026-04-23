@@ -12,6 +12,7 @@ import {
   getCurrentKickUser,
   matchesOverlayCommand,
   oauthStateStore,
+  resolveKickChatroomId,
   sendKickChatMessage,
   subscribeToChatMessages,
   transformKickMessage,
@@ -597,6 +598,131 @@ function syncChatroomListener() {
   startChatroomListener(chatroomId);
 }
 
+async function probeChatroomSubscription(chatroomId: string) {
+  const normalizedId = chatroomId.trim();
+
+  if (!normalizedId) {
+    return {
+      ok: false,
+      status: "invalid" as const,
+      message: "Chatrooms ID bos olamaz.",
+    };
+  }
+
+  return new Promise<{
+    ok: boolean;
+    status: "validated" | "invalid";
+    message: string;
+  }>((resolve) => {
+    let settled = false;
+    let pingTimer: NodeJS.Timeout | null = null;
+    let timeout: NodeJS.Timeout | null = null;
+
+    const finish = (
+      payload: {
+        ok: boolean;
+        status: "validated" | "invalid";
+        message: string;
+      },
+    ) => {
+      if (settled) {
+        return;
+      }
+
+      settled = true;
+
+      if (timeout) {
+        clearTimeout(timeout);
+      }
+
+      if (pingTimer) {
+        clearInterval(pingTimer);
+      }
+
+      socket.removeAllListeners();
+      socket.close();
+      resolve(payload);
+    };
+
+    const socket = new WebSocket(
+      "wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0&flash=false",
+    );
+
+    timeout = setTimeout(() => {
+      finish({
+        ok: false,
+        status: "invalid",
+        message: "Chatrooms ID zaman asimina ugradi. Deger gecersiz olabilir.",
+      });
+    }, 5_500);
+
+    socket.on("open", () => {
+      socket.send(
+        JSON.stringify({
+          event: "pusher:subscribe",
+          data: {
+            auth: "",
+            channel: `chatrooms.${normalizedId}.v2`,
+          },
+        }),
+      );
+
+      pingTimer = setInterval(() => {
+        if (socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ event: "pusher:ping", data: {} }));
+        }
+      }, 25_000);
+    });
+
+    socket.on("message", (raw) => {
+      try {
+        const payload = JSON.parse(raw.toString()) as Record<string, unknown>;
+        const eventName = String(payload.event ?? "");
+
+        if (eventName === "pusher_internal:subscription_succeeded") {
+          finish({
+            ok: true,
+            status: "validated",
+            message: `Chatrooms ${normalizedId} dogrulandi ve dinlemeye hazir.`,
+          });
+          return;
+        }
+
+        if (eventName === "pusher:error") {
+          const errorData = parseMaybeJson(payload.data) as Record<string, unknown>;
+          finish({
+            ok: false,
+            status: "invalid",
+            message: String(
+              errorData?.message ?? "Chatrooms ID gecersiz veya baglanti reddedildi.",
+            ),
+          });
+        }
+      } catch {
+        return;
+      }
+    });
+
+    socket.on("error", () => {
+      finish({
+        ok: false,
+        status: "invalid",
+        message: "Chatrooms websocket dogrulamasi sirasinda hata olustu.",
+      });
+    });
+
+    socket.on("close", () => {
+      if (!settled) {
+        finish({
+          ok: false,
+          status: "invalid",
+          message: "Chatrooms baglantisi kapanarak sonlandi. ID tekrar kontrol edilmeli.",
+        });
+      }
+    });
+  });
+}
+
 async function getLiveAuth(): Promise<StoredAuth | null> {
   const current = readAuth();
 
@@ -676,6 +802,89 @@ app.post("/api/panel-settings", (req, res) => {
   writePanelSettings(panelSettings);
   syncChatroomListener();
   res.json({ ok: true, data: panelSettings });
+});
+
+app.post("/api/chatroom/auto-detect", async (_req, res) => {
+  try {
+    const auth = await getLiveAuth();
+
+    if (!auth) {
+      res.status(400).json({
+        ok: false,
+        status: "not-found",
+        message: "Otomatik bulma icin once Kick hesabini baglamalisin.",
+      });
+      return;
+    }
+
+    const resolved = await resolveKickChatroomId({
+      accessToken: auth.accessToken,
+      channelSlug: auth.broadcasterChannelSlug,
+      username: auth.broadcasterUsername,
+    });
+
+    if (!resolved) {
+      res.status(422).json({
+        ok: false,
+        status: "not-found",
+        message:
+          "Chatrooms ID otomatik bulunamadi. Kick guvenlik politikasi nedeniyle manuel giris gerekebilir.",
+      });
+      return;
+    }
+
+    panelSettings = {
+      ...panelSettings,
+      chatroomId: resolved.chatroomId,
+    };
+    writePanelSettings(panelSettings);
+    syncChatroomListener();
+
+    res.json({
+      ok: true,
+      status: "found",
+      chatroomId: resolved.chatroomId,
+      source: resolved.source,
+      message: `Chatrooms ID bulundu ve alana eklendi. Kaynak: ${resolved.source}`,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Chatrooms ID otomatik bulunamadi.";
+    res.status(500).json({
+      ok: false,
+      status: "not-found",
+      message,
+    });
+  }
+});
+
+app.post("/api/chatroom/validate", async (req, res) => {
+  try {
+    const chatroomId = String(req.body?.chatroomId ?? "").trim();
+    const probe = await probeChatroomSubscription(chatroomId);
+
+    if (!probe.ok) {
+      res.status(422).json(probe);
+      return;
+    }
+
+    panelSettings = {
+      ...panelSettings,
+      chatroomId,
+    };
+    writePanelSettings(panelSettings);
+    syncChatroomListener();
+
+    res.json(probe);
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Chatrooms ID dogrulanamadi.";
+    res.status(500).json({
+      ok: false,
+      status: "invalid",
+      message,
+    });
+  }
 });
 
 app.get("/api/v2/themes", async (_req, res) => {

@@ -66,6 +66,43 @@ body::after {
   padding: 28px;
 }
 
+.toast-stack {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 9999;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 260px;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(124, 159, 255, 0.28);
+  background: rgba(10, 20, 56, 0.94);
+  color: var(--text);
+  box-shadow: 0 18px 48px rgba(4, 9, 31, 0.36);
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success {
+  border-color: rgba(114, 216, 162, 0.42);
+}
+
+.toast-error {
+  border-color: rgba(255, 124, 124, 0.42);
+}
+
 .studio-shell {
   width: min(1360px, 100%);
   margin: 0 auto;
@@ -190,6 +227,12 @@ body::after {
   justify-content: center;
 }
 
+.mini-action:disabled,
+.action-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .studio-header {
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr) auto;
@@ -204,10 +247,16 @@ body::after {
   border-radius: 22px;
   display: grid;
   place-items: center;
-  font-size: 30px;
-  font-weight: 800;
-  background: radial-gradient(circle at 30% 30%, #89b6ff, #3158cc 70%);
+  padding: 10px;
+  background: radial-gradient(circle at 30% 30%, rgba(137, 182, 255, 0.18), rgba(49, 88, 204, 0.12) 70%);
   border: 1px solid rgba(188, 214, 255, 0.3);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .eyebrow,
@@ -315,6 +364,13 @@ body::after {
   grid-column: 1 / -1;
 }
 
+.field-group {
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(10, 23, 67, 0.42);
+  border: 1px solid rgba(116, 156, 255, 0.16);
+}
+
 .field input,
 .field select {
   width: 100%;
@@ -326,6 +382,66 @@ body::after {
   font: inherit;
   padding: 0 16px;
   outline: none;
+}
+
+.chatroom-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inline-status {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(124, 159, 255, 0.24);
+  background: rgba(20, 38, 93, 0.88);
+  color: var(--text);
+}
+
+.status-badge-idle {
+  color: #d9e6ff;
+}
+
+.status-badge-pending {
+  border-color: rgba(255, 216, 124, 0.42);
+  color: #ffe3a2;
+}
+
+.status-badge-found {
+  border-color: rgba(143, 195, 255, 0.42);
+  color: #bfe0ff;
+}
+
+.status-badge-valid {
+  border-color: rgba(112, 221, 154, 0.42);
+  color: #9dffc0;
+}
+
+.status-badge-invalid {
+  border-color: rgba(255, 124, 124, 0.42);
+  color: #ffb6b6;
 }
 
 .field input::placeholder {
@@ -584,6 +700,10 @@ body::after {
     grid-template-columns: 1fr;
   }
 
+  .chatroom-tools {
+    grid-template-columns: 1fr;
+  }
+
   .chat-feed {
     width: 100%;
   }
@@ -755,12 +875,37 @@ body::after {
   gap: 4px;
 }
 
+.desktop-app .field-group {
+  padding: 8px;
+  border-radius: 12px;
+}
+
 .desktop-app .field input,
 .desktop-app .field select {
   min-height: 33px;
   border-radius: 11px;
   padding: 0 10px;
   font-size: 12px;
+}
+
+.desktop-app .chatroom-tools {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.desktop-app .inline-actions {
+  gap: 6px;
+}
+
+.desktop-app .inline-status {
+  margin-top: 6px;
+  gap: 8px;
+}
+
+.desktop-app .status-badge {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 10px;
 }
 
 .desktop-app .toggle-row {

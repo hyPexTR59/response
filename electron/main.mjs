@@ -40,6 +40,10 @@ let mainWindow = null;
 let serverProcess = null;
 let tray = null;
 let isQuitting = false;
+let chatroomProbeWindow = null;
+
+const standardKickUserAgent =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
 
@@ -96,6 +100,202 @@ app.on("second-instance", () => {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function normalizeKickSlug(value) {
+  return String(value ?? "")
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/^https?:\/\/kick\.com\//i, "")
+    .replace(/^popout\//i, "")
+    .replace(/\/chat$/i, "")
+    .replace(/\/+$/, "");
+}
+
+function extractChatroomIdFromText(text) {
+  const value = String(text ?? "");
+  if (!value) {
+    return null;
+  }
+
+  const patterns = [
+    /chatrooms\.(\d+)\.v2/i,
+    /"chatroom_id"\s*:\s*"?(\d+)"?/i,
+    /"chatroomId"\s*:\s*"?(\d+)"?/i,
+    /"chatroom"\s*:\s*\{[^{}]*"id"\s*:\s*"?(\d+)"?/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = value.match(pattern);
+    if (match?.[1]) {
+      return match[1];
+    }
+  }
+
+  return null;
+}
+
+function pickChatroomCandidate(snapshot) {
+  const candidates = Array.isArray(snapshot?.candidates) ? snapshot.candidates : [];
+  if (candidates.length === 0) {
+    return null;
+  }
+
+  const weighted = candidates
+    .filter((candidate) => /^\d{3,}$/.test(String(candidate?.value ?? "")))
+    .map((candidate) => {
+      const source = String(candidate?.source ?? "");
+      let score = 0;
+
+      if (source.includes("websocket")) {
+        score += 120;
+      }
+      if (source.includes("chatrooms.")) {
+        score += 110;
+      }
+      if (source.includes("json")) {
+        score += 80;
+      }
+      if (source.includes("html") || source.includes("script")) {
+        score += 60;
+      }
+      if (source.includes("fetch") || source.includes("xhr")) {
+        score += 50;
+      }
+
+      return {
+        ...candidate,
+        score,
+      };
+    })
+    .sort((left, right) => {
+      if (right.score !== left.score) {
+        return right.score - left.score;
+      }
+
+      return Number(left.capturedAt ?? 0) - Number(right.capturedAt ?? 0);
+    });
+
+  return weighted[0] ?? null;
+}
+
+function closeChatroomProbeWindow() {
+  if (!chatroomProbeWindow || chatroomProbeWindow.isDestroyed()) {
+    chatroomProbeWindow = null;
+    return;
+  }
+
+  chatroomProbeWindow.destroy();
+  chatroomProbeWindow = null;
+}
+
+async function runHiddenKickChatProbe({ channelSlug, username }) {
+  const slug = normalizeKickSlug(channelSlug || username);
+  if (!slug) {
+    return {
+      ok: false,
+      status: "not-found",
+      message: "Kick kanal adi bulunamadi. Once Kick hesabini bagla veya ID'yi manuel gir.",
+    };
+  }
+
+  closeChatroomProbeWindow();
+
+  const probeUrl = `https://kick.com/popout/${slug}/chat`;
+  const probeWindow = new BrowserWindow({
+    show: false,
+    width: 1280,
+    height: 800,
+    skipTaskbar: true,
+    autoHideMenuBar: true,
+    backgroundColor: "#081127",
+    webPreferences: {
+      preload: path.join(__dirname, "chatroom-probe-preload.cjs"),
+      contextIsolation: false,
+      nodeIntegration: false,
+      sandbox: false,
+      backgroundThrottling: false,
+      devTools: false,
+    },
+  });
+
+  chatroomProbeWindow = probeWindow;
+  probeWindow.webContents.setUserAgent(standardKickUserAgent);
+
+  try {
+    await probeWindow.loadURL(probeUrl, {
+      userAgent: standardKickUserAgent,
+    });
+  } catch (error) {
+    closeChatroomProbeWindow();
+    return {
+      ok: false,
+      status: "not-found",
+      message:
+        error instanceof Error
+          ? error.message
+          : "Kick popup sohbeti acilamadi. Manuel Chatrooms ID kullanabilirsin.",
+    };
+  }
+
+  const timeoutMs = 12_000;
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt < timeoutMs) {
+    await sleep(900);
+
+    if (probeWindow.isDestroyed()) {
+      break;
+    }
+
+    try {
+      const snapshot = await probeWindow.webContents.executeJavaScript(
+        `(() => {
+          const probe = window.__MOVA_CHATROOM_PROBE ?? null;
+          const html = document?.documentElement?.outerHTML ?? "";
+          return JSON.parse(JSON.stringify({
+            candidates: probe?.candidates ?? [],
+            resources: probe?.resources ?? [],
+            html: html.slice(0, 200000),
+          }));
+        })()`,
+        true,
+      );
+
+      const directHtmlId = extractChatroomIdFromText(snapshot?.html ?? "");
+      if (directHtmlId) {
+        closeChatroomProbeWindow();
+        return {
+          ok: true,
+          status: "found",
+          chatroomId: directHtmlId,
+          source: "kick-popout-html",
+          message: "Chatrooms ID Kick popup sohbeti uzerinden bulundu.",
+        };
+      }
+
+      const candidate = pickChatroomCandidate(snapshot);
+      if (candidate?.value) {
+        closeChatroomProbeWindow();
+        return {
+          ok: true,
+          status: "found",
+          chatroomId: String(candidate.value),
+          source: candidate.source || "kick-popout-probe",
+          message: "Chatrooms ID Kick popup sohbeti uzerinden bulundu.",
+        };
+      }
+    } catch {
+      // noop
+    }
+  }
+
+  closeChatroomProbeWindow();
+  return {
+    ok: false,
+    status: "not-found",
+    message: "Kick popup sohbetinden Chatrooms ID bulunamadi. Manuel giris yapabilirsin.",
+  };
 }
 
 function getAppRoot() {
@@ -304,6 +504,13 @@ ipcMain.handle("desktop:minimize-to-tray", () => {
   mainWindow?.hide();
 });
 
+ipcMain.handle("desktop:auto-detect-chatroom", async (_event, payload) => {
+  return runHiddenKickChatProbe({
+    channelSlug: payload?.channelSlug,
+    username: payload?.username,
+  });
+});
+
 function createTray() {
   if (tray) {
     return;
@@ -367,6 +574,7 @@ app.whenReady().then(async () => {
 });
 
 app.on("window-all-closed", () => {
+  closeChatroomProbeWindow();
   stopLocalServer();
   if (process.platform !== "darwin") {
     app.quit();
@@ -375,5 +583,6 @@ app.on("window-all-closed", () => {
 
 app.on("before-quit", () => {
   isQuitting = true;
+  closeChatroomProbeWindow();
   stopLocalServer();
 });

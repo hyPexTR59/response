@@ -2,11 +2,16 @@
 
 MOVA Chaos Drop, Kick chat komutlarini yerel olarak dinleyip OBS uzerinde parachute/chaos drop overlay calistiran Windows masaustu uygulamasidir.
 
-Bu surum xCansia kullanimi icin hazirlanmis lokal builddir. Firebase, lisans sistemi, ngrok, VDS veya ek bir tunel programi gerektirmez.
+Bu surum genel MOVA Chaos Drop kullanimina uygun lokal Windows buildidir. Firebase login, lisans sistemi, ngrok, VDS veya ek bir tunel programi olmadan yerelde calisir.
 
 ## Indirme
 
-Son Windows kurulum dosyasi GitHub Releases bolumunden indirilebilir:
+Resmi indirme akisi su sekildedir:
+
+1. Web sitesi uzerindeki `/download` sayfasina gir.
+2. Oradaki ana indir butonundan veya GitHub Releases sayfasindan kurulum dosyasini al.
+
+Guncel Windows kurulum dosyasi:
 
 ```text
 MOVA-Chaos-Drop-Setup-1.1.2.exe
@@ -23,9 +28,10 @@ Dosya dogrulama icin SHA256:
 1. `MOVA-Chaos-Drop-Setup-1.1.2.exe` dosyasini calistir.
 2. Kurulum tamamlaninca masaustundeki `MOVA Chaos Drop` kisayolunu ac.
 3. Panelde `Kick Yetkisi Ver` butonuna basarak Kick hesabina varsayilan tarayicidan izin ver.
-4. Panelde `Kick Chatrooms ID` alanini doldur.
-5. `Guncelle` ile ayarlari uygula.
-6. OBS Browser Source icin su adresi kullan:
+4. Panelde `Kick Chatrooms ID` alaninda once `Otomatik Bul` secenegini dene.
+5. Otomatik cozum basarisiz olursa ID'yi manuel gir ve `Dogrula` ile kontrol et.
+6. `Guncelle` ile ayarlari uygula.
+7. OBS Browser Source icin su adresi kullan:
 
 ```text
 http://localhost:3010/overlay-v2.html
@@ -35,6 +41,7 @@ http://localhost:3010/overlay-v2.html
 
 - Tamamen lokal calisir.
 - Kick Chatrooms V2 websocket ile `!atla` komutunu dinler.
+- Kick login sonrasi Chatrooms ID'yi otomatik bulmayi dener, gerekirse manuel girise duser.
 - OBS icin yerel overlay URL uretir.
 - Tema secimi, test spawn, target pozisyonu ve ses ayarlari panelden yonetilir.
 - Puan alan kullanicilari istege bagli olarak Kick chat'e yazabilir.

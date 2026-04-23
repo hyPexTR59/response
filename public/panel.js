@@ -23,12 +23,24 @@ const accountName = document.querySelector("#account-name");
 const accountHandle = document.querySelector("#account-handle");
 const accountOpenKick = document.querySelector("#account-open-kick");
 const form = document.querySelector("#settings-form");
+const autoFindChatroomButton = document.querySelector("#auto-find-chatroom");
+const validateChatroomButton = document.querySelector("#validate-chatroom");
+const chatroomBadge = document.querySelector("#chatroom-badge");
+const chatroomHelper = document.querySelector("#chatroom-helper");
+const toastStack = document.querySelector("#toast-stack");
+const chatroomIdInput = document.querySelector("#chatroom-id-input");
 const pageParams = new URLSearchParams(window.location.search);
 const isDesktopApp = pageParams.get("desktopApp") === "1";
 
 let statusPoller = null;
 let saveTimer = null;
 let isHydratingForm = true;
+let chatroomUiState = "idle";
+let chatroomUiMessage =
+  "Kick login sonrasi otomatik bulmayi deneyebilir, olmazsa ID'yi manuel girebilirsin.";
+let lastStatusPayload = null;
+
+const desktopChatroomRequests = new Map();
 
 const defaultSettings = {
   channel: "",
@@ -55,6 +67,33 @@ const defaultSettings = {
   pixelPlushUrl: "",
   testUser: "MOVA",
   testMessage: "",
+};
+
+const chatroomStateMap = {
+  idle: {
+    label: "Beklemede",
+    className: "status-badge-idle",
+  },
+  pending: {
+    label: "Araniyor",
+    className: "status-badge-pending",
+  },
+  found: {
+    label: "Bulundu",
+    className: "status-badge-found",
+  },
+  "not-found": {
+    label: "Bulunamadi",
+    className: "status-badge-invalid",
+  },
+  valid: {
+    label: "Dogrulandi",
+    className: "status-badge-valid",
+  },
+  invalid: {
+    label: "Gecersiz ID",
+    className: "status-badge-invalid",
+  },
 };
 
 function applySettingsToForm(settings) {
@@ -210,25 +249,72 @@ function openKickLink(url) {
   window.location.href = absoluteUrl;
 }
 
-async function saveSettings(options = {}) {
-  const { silent = false } = options;
-  const settings = getSettingsFromForm();
+function createDesktopRequestId() {
+  if (typeof crypto?.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
 
-  await fetch("/api/panel-settings", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-cache",
-    },
-    cache: "no-store",
-    body: JSON.stringify(settings),
+  return `desktop-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function requestDesktopChatroomAutoDetect(payload) {
+  if (!isDesktopApp || window.parent === window) {
+    return Promise.resolve(null);
+  }
+
+  const requestId = createDesktopRequestId();
+
+  return new Promise((resolve, reject) => {
+    const timeoutId = window.setTimeout(() => {
+      desktopChatroomRequests.delete(requestId);
+      reject(
+        new Error("Arka plandaki Kick popup sohbeti zaman asimina ugradi. Manuel giris yapabilirsin."),
+      );
+    }, 16_000);
+
+    desktopChatroomRequests.set(requestId, {
+      resolve,
+      reject,
+      timeoutId,
+    });
+
+    window.parent.postMessage(
+      {
+        type: "mova-chatroom-auto-detect",
+        requestId,
+        channelSlug: String(payload?.channelSlug ?? ""),
+        username: String(payload?.username ?? ""),
+      },
+      "*",
+    );
+  });
+}
+
+function setChatroomFeedback(status, message) {
+  const config = chatroomStateMap[status] ?? chatroomStateMap.idle;
+  chatroomUiState = status;
+  chatroomUiMessage = message;
+  chatroomBadge.textContent = config.label;
+  chatroomBadge.className = `status-badge ${config.className}`;
+  chatroomHelper.textContent = message;
+}
+
+function showToast(message, tone = "info") {
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${tone}`;
+  toast.textContent = message;
+  toastStack.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    toast.classList.add("visible");
   });
 
-  commandStatus.textContent = settings.command || "-";
-
-  if (!silent) {
-    statusCopy.textContent = "Ayarlar otomatik kaydedildi.";
-  }
+  window.setTimeout(() => {
+    toast.classList.remove("visible");
+    window.setTimeout(() => {
+      toast.remove();
+    }, 220);
+  }, 2600);
 }
 
 async function copyTextToClipboard(text) {
@@ -260,8 +346,102 @@ function scheduleAutoSave() {
   saveTimer = window.setTimeout(() => {
     saveSettings().catch(() => {
       statusCopy.textContent = "Ayarlar kaydedilirken hata oldu.";
+      showToast("Ayarlar kaydedilemedi.", "error");
     });
   }, 450);
+}
+
+function setBusy(button, busyText, idleText) {
+  button.disabled = true;
+  button.dataset.idleText = idleText;
+  button.textContent = busyText;
+}
+
+function clearBusy(button) {
+  button.disabled = false;
+  if (button.dataset.idleText) {
+    button.textContent = button.dataset.idleText;
+  }
+}
+
+async function saveSettings(options = {}) {
+  const { silent = false } = options;
+  const settings = getSettingsFromForm();
+
+  await fetch("/api/panel-settings", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-cache",
+    },
+    cache: "no-store",
+    body: JSON.stringify(settings),
+  });
+
+  commandStatus.textContent = settings.command || "-";
+
+  if (!silent) {
+    statusCopy.textContent = "Ayarlar otomatik kaydedildi.";
+  }
+}
+
+async function readJsonResponse(response) {
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new Error(payload.message ?? "Islem basarisiz oldu.");
+  }
+
+  return payload;
+}
+
+function syncChatroomStatusFromPayload(payload, settings) {
+  const chatroom = payload.chatroom ?? {};
+  const hasChatroomId = Boolean(settings.chatroomId);
+
+  if (!hasChatroomId) {
+    setChatroomFeedback(
+      "idle",
+      "Kick login sonrasi otomatik bulmayi deneyebilir, olmazsa ID'yi manuel girebilirsin.",
+    );
+    return;
+  }
+
+  if (chatroom.subscribed) {
+    setChatroomFeedback(
+      "valid",
+      `Chatrooms ${settings.chatroomId} dogrulandi ve aktif dinleniyor.`,
+    );
+    return;
+  }
+
+  if (chatroom.lastError) {
+    setChatroomFeedback(
+      "invalid",
+      String(chatroom.lastError),
+    );
+    return;
+  }
+
+  if (chatroomUiState === "found") {
+    setChatroomFeedback(
+      "found",
+      chatroomUiMessage || `Chatrooms ${settings.chatroomId} bulundu. Dilersen dogrula butonuyla test et.`,
+    );
+    return;
+  }
+
+  if (chatroomUiState === "pending") {
+    setChatroomFeedback(
+      "pending",
+      chatroomUiMessage || "Chatrooms ID baglantisi kontrol ediliyor...",
+    );
+    return;
+  }
+
+  setChatroomFeedback(
+    "found",
+    `Chatrooms ${settings.chatroomId} kayitli. Baglanti kuruldugunda sohbet otomatik dinlenir.`,
+  );
 }
 
 async function loadStatus() {
@@ -272,6 +452,7 @@ async function loadStatus() {
     },
   });
   const payload = await response.json();
+  lastStatusPayload = payload;
   const settings = payload.settings ?? defaultSettings;
   const activeElement = document.activeElement;
   const userEditingForm =
@@ -307,6 +488,7 @@ async function loadStatus() {
           : "ID yok";
   commandStatus.textContent = settings.command || "-";
   renderAccountCard(payload);
+  syncChatroomStatusFromPayload(payload, settings);
 
   if (payload.connected && payload.publicWebhookConfigured === false) {
     const chatroomCopy = settings.chatroomId
@@ -315,7 +497,7 @@ async function loadStatus() {
         : chatroom.lastError
           ? `Chatrooms hata: ${chatroom.lastError}`
           : `Chatrooms ${settings.chatroomId} baglanti bekliyor.`
-      : "Chatrooms ID girip Guncelle'ye bas.";
+      : "Chatrooms ID girip Otomatik Bul veya Dogrula kullan.";
     statusCopy.textContent = `${payload.broadcasterUsername} bagli. Local mod ${chatroomCopy}`;
   } else if (payload.connected) {
     statusCopy.textContent = `${payload.broadcasterUsername} bagli. MOVA v2 ${settings.theme} temasinda ${settings.command} komutu otomatik dinleniyor.`;
@@ -345,13 +527,36 @@ async function loadStatus() {
   }
 }
 
+window.addEventListener("message", (event) => {
+  if (!isDesktopApp) {
+    return;
+  }
+
+  const payload = event.data;
+  if (!payload || payload.type !== "mova-chatroom-auto-detect-result") {
+    return;
+  }
+
+  const requestId = String(payload.requestId ?? "");
+  const pending = desktopChatroomRequests.get(requestId);
+  if (!pending) {
+    return;
+  }
+
+  desktopChatroomRequests.delete(requestId);
+  window.clearTimeout(pending.timeoutId);
+  pending.resolve(payload);
+});
+
 copyButton.addEventListener("click", async () => {
   const text = overlayUrl.textContent ?? "";
   try {
     await copyTextToClipboard(text);
     copyButton.textContent = "Kopyalandi";
+    showToast("OBS URL kopyalandi.", "success");
   } catch {
     copyButton.textContent = "Kopyalanamadi";
+    showToast("OBS URL kopyalanamadi.", "error");
   }
   window.setTimeout(() => {
     copyButton.textContent = "Kopyala";
@@ -359,8 +564,7 @@ copyButton.addEventListener("click", async () => {
 });
 
 refreshButton.addEventListener("click", async () => {
-  refreshButton.disabled = true;
-  refreshButton.textContent = "Yenileniyor";
+  setBusy(refreshButton, "Yenileniyor", "Baglantiyi Tazele");
 
   try {
     const response = await fetch("/api/subscriptions/refresh", {
@@ -370,20 +574,21 @@ refreshButton.addEventListener("click", async () => {
         "Cache-Control": "no-cache",
       },
     });
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload.message ?? "Baglanti tazelenemedi.");
-    }
+    const payload = await readJsonResponse(response);
 
     refreshButton.textContent = "Baglandi";
+    statusCopy.textContent = payload.message ?? "Baglanti tazelendi.";
+    showToast(payload.message ?? "Baglanti tazelendi.", "success");
     await loadStatus();
   } catch (error) {
     refreshButton.textContent = error instanceof Error ? error.message : "Hata";
+    showToast(
+      error instanceof Error ? error.message : "Baglanti tazelenemedi.",
+      "error",
+    );
   } finally {
     window.setTimeout(() => {
-      refreshButton.disabled = false;
-      refreshButton.textContent = "Baglantiyi Tazele";
+      clearBusy(refreshButton);
     }, 1800);
   }
 });
@@ -397,6 +602,7 @@ startButton.addEventListener("click", async () => {
       "Cache-Control": "no-cache",
     },
   });
+  showToast("Sohbet dinleme baslatildi.", "success");
   await loadStatus();
 });
 
@@ -408,12 +614,12 @@ stopButton.addEventListener("click", async () => {
       "Cache-Control": "no-cache",
     },
   });
+  showToast("Sohbet dinleme durduruldu.", "info");
   await loadStatus();
 });
 
 applyOverlayButton.addEventListener("click", async () => {
-  applyOverlayButton.disabled = true;
-  applyOverlayButton.textContent = "Guncelleniyor";
+  setBusy(applyOverlayButton, "Guncelleniyor", "Guncelle");
 
   try {
     await saveSettings({ silent: true });
@@ -424,28 +630,27 @@ applyOverlayButton.addEventListener("click", async () => {
         "Cache-Control": "no-cache",
       },
     });
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload.message ?? "Overlay guncellenemedi.");
-    }
+    await readJsonResponse(response);
 
     statusCopy.textContent = "Ayarlar kaydedildi ve overlay guncellendi.";
     applyOverlayButton.textContent = "Guncellendi";
+    showToast("Overlay guncellendi.", "success");
     await loadStatus();
   } catch (error) {
     applyOverlayButton.textContent = error instanceof Error ? error.message : "Hata";
+    showToast(
+      error instanceof Error ? error.message : "Overlay guncellenemedi.",
+      "error",
+    );
   } finally {
     window.setTimeout(() => {
-      applyOverlayButton.disabled = false;
-      applyOverlayButton.textContent = "Guncelle";
+      clearBusy(applyOverlayButton);
     }, 1600);
   }
 });
 
 resetOverlayButton.addEventListener("click", async () => {
-  resetOverlayButton.disabled = true;
-  resetOverlayButton.textContent = "Resetleniyor";
+  setBusy(resetOverlayButton, "Resetleniyor", "Reset");
 
   try {
     const response = await fetch("/api/overlay/reset", {
@@ -455,21 +660,21 @@ resetOverlayButton.addEventListener("click", async () => {
         "Cache-Control": "no-cache",
       },
     });
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload.message ?? "Overlay resetlenemedi.");
-    }
+    await readJsonResponse(response);
 
     statusCopy.textContent = "Overlay sahnesi temizlendi.";
     resetOverlayButton.textContent = "Resetlendi";
+    showToast("Overlay temizlendi.", "success");
     await loadStatus();
   } catch (error) {
     resetOverlayButton.textContent = error instanceof Error ? error.message : "Hata";
+    showToast(
+      error instanceof Error ? error.message : "Overlay resetlenemedi.",
+      "error",
+    );
   } finally {
     window.setTimeout(() => {
-      resetOverlayButton.disabled = false;
-      resetOverlayButton.textContent = "Reset";
+      clearBusy(resetOverlayButton);
     }, 1600);
   }
 });
@@ -486,19 +691,24 @@ logoutButton.addEventListener("click", async () => {
         "Cache-Control": "no-cache",
       },
     });
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload.message ?? "Cikis yapilamadi.");
-    }
+    await readJsonResponse(response);
 
     pageParams.delete("connected");
     pageParams.delete("channel");
     pageParams.delete("warning");
     statusCopy.textContent = "Kick hesabi cikarildi. Yeniden baglanmak icin Kick Login kullan.";
+    setChatroomFeedback(
+      "idle",
+      "Kick baglantisi kaldirildi. Yeni hesapla tekrar otomatik bulma yapabilirsin.",
+    );
+    showToast("Kick hesabi baglantisi kaldirildi.", "info");
     await loadStatus();
   } catch (error) {
     statusCopy.textContent = error instanceof Error ? error.message : "Cikis sirasinda hata oldu.";
+    showToast(
+      error instanceof Error ? error.message : "Cikis yapilirken hata olustu.",
+      "error",
+    );
   } finally {
     logoutButton.textContent = "Cikis Yap";
   }
@@ -517,8 +727,7 @@ spawnButton.addEventListener("click", async () => {
   await saveSettings({ silent: true });
 
   const settings = getSettingsFromForm();
-  spawnButton.disabled = true;
-  spawnButton.textContent = "Gonderiliyor";
+  setBusy(spawnButton, "Gonderiliyor", "Test Spawn");
 
   try {
     const response = await fetch("/api/test-message", {
@@ -528,33 +737,173 @@ spawnButton.addEventListener("click", async () => {
         "Cache-Control": "no-cache",
       },
       cache: "no-store",
-        body: JSON.stringify({
-          username: settings.testUser,
-          text: settings.testMessage,
-          count: Number(settings.testSpawnCount ?? 1) || 1,
-        }),
-      });
-
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload.message ?? "Test mesaji gonderilemedi.");
-    }
+      body: JSON.stringify({
+        username: settings.testUser,
+        text: settings.testMessage,
+        count: Number(settings.testSpawnCount ?? 1) || 1,
+      }),
+    });
+    await readJsonResponse(response);
 
     spawnButton.textContent = "Test Gonderildi";
+    showToast("Test spawn gonderildi.", "success");
     await loadStatus();
   } catch (error) {
     spawnButton.textContent = error instanceof Error ? error.message : "Hata";
+    showToast(
+      error instanceof Error ? error.message : "Test spawn gonderilemedi.",
+      "error",
+    );
   } finally {
     window.setTimeout(() => {
-      spawnButton.disabled = false;
-      spawnButton.textContent = "Test Spawn";
+      clearBusy(spawnButton);
     }, 1800);
   }
 });
 
-form.addEventListener("input", () => {
+autoFindChatroomButton.addEventListener("click", async () => {
+  setBusy(autoFindChatroomButton, "Araniyor", "Otomatik Bul");
+  setChatroomFeedback("pending", "Bagli Kick hesabi uzerinden Chatrooms ID aranıyor...");
+
+  try {
+    let desktopResult = null;
+
+    if (isDesktopApp) {
+      setChatroomFeedback(
+        "pending",
+        "Kick popup sohbeti arka planda analiz ediliyor...",
+      );
+
+      try {
+        desktopResult = await requestDesktopChatroomAutoDetect({
+          channelSlug:
+            lastStatusPayload?.broadcasterChannelSlug ??
+            getSettingsFromForm().channel ??
+            "",
+          username: lastStatusPayload?.broadcasterUsername ?? "",
+        });
+      } catch (error) {
+        desktopResult = {
+          ok: false,
+          status: "not-found",
+          message:
+            error instanceof Error
+              ? error.message
+              : "Kick popup sohbetinden Chatrooms ID okunamadi.",
+        };
+      }
+    }
+
+    if (desktopResult?.ok && desktopResult.chatroomId) {
+      chatroomIdInput.value = desktopResult.chatroomId;
+      await saveSettings({ silent: true });
+      setChatroomFeedback(
+        "found",
+        desktopResult.message ?? "Chatrooms ID bulundu ve alana eklendi.",
+      );
+      showToast(
+        desktopResult.message ?? "Chatrooms ID basariyla bulundu.",
+        "success",
+      );
+      await loadStatus();
+      return;
+    }
+
+    const response = await fetch("/api/chatroom/auto-detect", {
+      method: "POST",
+      cache: "no-store",
+      headers: {
+        "Cache-Control": "no-cache",
+      },
+    });
+    const payload = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        payload.message ??
+          desktopResult?.message ??
+          "Chatrooms ID otomatik bulunamadi.",
+      );
+    }
+
+    chatroomIdInput.value = payload.chatroomId ?? "";
+    setChatroomFeedback(
+      "found",
+      payload.message ?? "Chatrooms ID bulundu ve alana eklendi.",
+    );
+    showToast(
+      payload.message ?? "Chatrooms ID basariyla bulundu.",
+      "success",
+    );
+    await loadStatus();
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Chatrooms ID otomatik bulunamadi. Manuel giris yapabilirsin.";
+    setChatroomFeedback("not-found", message);
+    showToast(message, "error");
+  } finally {
+    clearBusy(autoFindChatroomButton);
+  }
+});
+
+validateChatroomButton.addEventListener("click", async () => {
+  const chatroomId = String(chatroomIdInput.value ?? "").trim();
+
+  if (!chatroomId) {
+    const message = "Dogrulama icin once bir Chatrooms ID gir veya otomatik bul.";
+    setChatroomFeedback("invalid", message);
+    showToast(message, "error");
+    return;
+  }
+
+  setBusy(validateChatroomButton, "Dogrulaniyor", "Dogrula");
+  setChatroomFeedback("pending", `Chatrooms ${chatroomId} dogrulaniyor...`);
+
+  try {
+    await saveSettings({ silent: true });
+    const response = await fetch("/api/chatroom/validate", {
+      method: "POST",
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-cache",
+      },
+      body: JSON.stringify({ chatroomId }),
+    });
+    const payload = await response.json();
+
+    if (!response.ok) {
+      throw new Error(payload.message ?? "Chatrooms ID dogrulanamadi.");
+    }
+
+    setChatroomFeedback("valid", payload.message ?? "Chatrooms ID dogrulandi.");
+    showToast(payload.message ?? "Chatrooms ID dogrulandi.", "success");
+    await loadStatus();
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Chatrooms ID gecersiz veya baglanti kurulamadı.";
+    setChatroomFeedback("invalid", message);
+    showToast(message, "error");
+  } finally {
+    clearBusy(validateChatroomButton);
+  }
+});
+
+form.addEventListener("input", (event) => {
   updateCooldownFieldState();
+
+  if (event.target === chatroomIdInput && !isHydratingForm) {
+    const hasValue = String(chatroomIdInput.value ?? "").trim().length > 0;
+    setChatroomFeedback(
+      hasValue ? "found" : "idle",
+      hasValue
+        ? "Chatrooms ID degisti. Dilersen Dogrula ile tekrar test et."
+        : "Kick login sonrasi otomatik bulmayi deneyebilir, olmazsa ID'yi manuel girebilirsin.",
+    );
+  }
+
   scheduleAutoSave();
 });
 
@@ -566,6 +915,10 @@ form.addEventListener("change", () => {
 commandStatus.textContent = "-";
 connectedAccountStatus.textContent = "-";
 logoutButton.disabled = true;
+setChatroomFeedback(
+  "idle",
+  "Kick login sonrasi otomatik bulmayi deneyebilir, olmazsa ID'yi manuel girebilirsin.",
+);
 
 loadStatus().catch(() => {
   runtimeState.textContent = "Hata";
@@ -573,6 +926,7 @@ loadStatus().catch(() => {
   heroRuntimeCopy.textContent = "CMD baslatici ile sunucuyu tekrar ac.";
   setupStatus.textContent = "Panel API yanit vermiyor. Once MOVA panelini calistir.";
   statusCopy.textContent = "Sunucu cevap vermedi veya ayarlar eksik.";
+  showToast("Panel API yanit vermiyor.", "error");
 });
 
 function startStatusPolling() {

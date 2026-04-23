@@ -1,6 +1,6 @@
 # MOVA Chaos Drop 1.1.2
 
-Bu release, xCansia icin hazirlanan lokal Windows kurulum surumudur.
+Bu release, genel kullanim icin hazirlanan lokal Windows kurulum surumudur.
 
 ## Indirme
 
@@ -21,6 +21,7 @@ SHA256:
 - Ngrok, VDS, Firebase login/lisans gerektirmeyen lokal calisma modeli.
 - Kick yetkilendirmesi varsayilan tarayicida acilir.
 - Chatrooms ID ile Kick chat yerelde dinlenir.
+- Chatrooms ID alani icin `Otomatik Bul` ve `Dogrula` akisi eklendi.
 - OBS URL:
 
 ```text
@@ -38,8 +39,9 @@ http://localhost:3010/overlay-v2.html
 2. Eski masaustu kisayolunu sil.
 3. `MOVA-Chaos-Drop-Setup-1.1.2.exe` dosyasini calistir.
 4. Uygulamada Kick yetkisi ver.
-5. Chatrooms ID girip `Guncelle` butonuna bas.
-6. OBS Browser Source'a overlay URL'ini ekle.
+5. Once `Otomatik Bul` secenegini dene, gerekirse Chatrooms ID'yi manuel girip `Dogrula`.
+6. `Guncelle` butonuna bas.
+7. OBS Browser Source'a overlay URL'ini ekle.
 
 ## Bilinen Not
 

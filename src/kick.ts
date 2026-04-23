@@ -147,6 +147,162 @@ export async function getCurrentKickUser(accessToken: string) {
   return user;
 }
 
+type KickChannelLookupResult = {
+  chatroomId: string;
+  source: string;
+  channelSlug: string;
+};
+
+function extractChatroomIdFromUnknown(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object") {
+    return null;
+  }
+
+  const record = payload as Record<string, unknown>;
+  const directValue = record.chatroom_id ?? record.chatroomId ?? null;
+
+  if (typeof directValue === "number" || typeof directValue === "string") {
+    const normalized = String(directValue).trim();
+    return normalized || null;
+  }
+
+  const chatroom = record.chatroom;
+
+  if (chatroom && typeof chatroom === "object") {
+    const chatroomId = (chatroom as Record<string, unknown>).id;
+    if (typeof chatroomId === "number" || typeof chatroomId === "string") {
+      const normalized = String(chatroomId).trim();
+      return normalized || null;
+    }
+  }
+
+  for (const value of Object.values(record)) {
+    const nested = extractChatroomIdFromUnknown(value);
+    if (nested) {
+      return nested;
+    }
+  }
+
+  return null;
+}
+
+function extractChatroomIdFromText(text: string): string | null {
+  const patterns = [
+    /"chatroom_id"\s*:\s*"?(\d+)"?/i,
+    /"chatroomId"\s*:\s*"?(\d+)"?/i,
+    /"chatroom"\s*:\s*\{[^{}]*"id"\s*:\s*"?(\d+)"?/i,
+    /chatrooms\.(\d+)\.v2/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]) {
+      return match[1];
+    }
+  }
+
+  return null;
+}
+
+async function fetchKickResource(
+  url: string,
+  accessToken?: string,
+): Promise<{ status: number; text: string; contentType: string }> {
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json,text/html,application/xhtml+xml,*/*",
+      "User-Agent": "Mozilla/5.0 MOVA-Chaos-Drop",
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+  });
+
+  return {
+    status: response.status,
+    text: await response.text(),
+    contentType: response.headers.get("content-type") ?? "",
+  };
+}
+
+export async function resolveKickChatroomId(options: {
+  accessToken?: string;
+  channelSlug?: string | null;
+  username?: string | null;
+}): Promise<KickChannelLookupResult | null> {
+  const slug = String(options.channelSlug ?? options.username ?? "")
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/^https?:\/\/kick\.com\//i, "")
+    .replace(/\/+$/, "");
+
+  if (!slug) {
+    return null;
+  }
+
+  const attempts = [
+    {
+      url: `https://kick.com/api/v2/channels/${slug}`,
+      source: "api-v2-channel",
+    },
+    {
+      url: `https://kick.com/api/v1/channels/${slug}`,
+      source: "api-v1-channel",
+    },
+    {
+      url: `https://kick.com/api/v2/channels/${slug}/chatroom`,
+      source: "api-v2-chatroom",
+    },
+    {
+      url: `https://kick.com/${slug}`,
+      source: "channel-page",
+    },
+  ];
+
+  for (const attempt of attempts) {
+    try {
+      const response = await fetchKickResource(attempt.url, options.accessToken);
+      if (response.status >= 400 || !response.text.trim()) {
+        continue;
+      }
+
+      if (response.contentType.includes("application/json")) {
+        try {
+          const parsed = JSON.parse(response.text);
+          const chatroomId = extractChatroomIdFromUnknown(parsed);
+          if (chatroomId) {
+            return {
+              chatroomId,
+              source: attempt.source,
+              channelSlug: slug,
+            };
+          }
+        } catch {
+          const fallbackId = extractChatroomIdFromText(response.text);
+          if (fallbackId) {
+            return {
+              chatroomId: fallbackId,
+              source: `${attempt.source}-text`,
+              channelSlug: slug,
+            };
+          }
+        }
+      }
+
+      const htmlMatch = extractChatroomIdFromText(response.text);
+      if (htmlMatch) {
+        return {
+          chatroomId: htmlMatch,
+          source: attempt.source,
+          channelSlug: slug,
+        };
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return null;
+}
+
 export async function subscribeToChatMessages(
   accessToken: string,
   broadcasterUserId: number,
